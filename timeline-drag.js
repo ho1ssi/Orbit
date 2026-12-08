@@ -58,11 +58,11 @@ function moveTimelineTask(snapshot,start){
       ghost.style.left=((a-hour)/60*100)+'%';ghost.style.width=((b-a)/60*100)+'%';ghost.style.background=timelineColor(drag.ev);
       row.querySelector('.cells').append(ghost);
     });
-    const badge=document.createElement('div');badge.className='timeline-drag-time';badge.textContent=time(drag.start)+'–'+time(end);timeline.append(badge);
+    const title=$('plan-title-label');title.textContent=time(drag.start)+'–'+time(end);title.classList.add('showing-drag-time');
   }
   function finish(commit,event){
     if(!drag)return;
-    const active=drag;drag=null;
+    const active=drag;drag=null;const title=$('plan-title-label');title.textContent='시간표';title.classList.remove('showing-drag-time');
     window.orbitTimelineDragging=false;
     clearPreview();
     timeline.classList.remove('timeline-is-dragging');

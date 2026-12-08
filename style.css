@@ -725,3 +725,5 @@ html:not(.orbit-font-ready) #startup-retry:not([hidden]) { visibility: visible; 
 @media (prefers-reduced-motion: reduce) { #week-days { transition: none; } }
 
 #week-days .week-day.week-drop-target { background: #eae4f2; outline: 2px solid #ac9cbe; outline-offset: -2px; }
+
+#plan-title-label.showing-drag-time { font-variant-numeric: tabular-nums; color: #756582; }
