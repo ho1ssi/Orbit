@@ -702,3 +702,26 @@ html:not(.orbit-font-ready) #startup-retry:not([hidden]) { visibility: visible; 
   padding: 5px 9px; border-radius: 9px;
   background: #645c6e; color: white; font-size: 13px;
 }
+
+.edit-saved-color {
+  position: absolute; right: -3px; bottom: -3px;
+  width: 20px; height: 20px; padding: 3px;
+  display: grid; place-items: center;
+  border: 1px solid #ddd; border-radius: 50%;
+  background: white; color: #777;
+}
+.edit-saved-color svg { width: 12px; height: 12px; }
+.edit-saved-color:active { background: #eee; }
+
+#week-overview { overflow-x: hidden; }
+#week-days {
+  touch-action: pan-y pinch-zoom;
+  transform: translateX(var(--week-swipe-offset, 0px));
+  transition: transform .15s ease-out;
+}
+#week-days .week-day { touch-action: pan-y pinch-zoom; }
+#week-days.week-swiping { transition: none; }
+#week-days.week-swiping, #week-days.week-swiping * { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { #week-days { transition: none; } }
+
+#week-days .week-day.week-drop-target { background: #eae4f2; outline: 2px solid #ac9cbe; outline-offset: -2px; }

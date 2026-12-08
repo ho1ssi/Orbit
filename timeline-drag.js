@@ -3,7 +3,7 @@ function timelineDragStartAt(span, anchor, point) {
   const duration=span[1]-span[0];
   if(duration<=0||duration>1440)return null;
   const shifted=span[0]+Math.round((point-anchor)/10)*10;
-  return Math.max(300,Math.min(1740-duration,shifted));
+  return Math.max(300,Math.min(1730,shifted));
 }
 function moveTimelineTask(snapshot,start){
   const source=snapshot._sourceDate||key(selected),destination=key(selected);
